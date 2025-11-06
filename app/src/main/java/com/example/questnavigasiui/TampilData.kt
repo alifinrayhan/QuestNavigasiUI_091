@@ -26,24 +26,26 @@ import androidx.compose.ui.unit.sp
 
 @@OptIn(ExperimentalMaterial3Api::class)
 @Composable
+@Composable
 fun TampilData(
-    OnBackBtnClick:()-> Unit
+    onBackBtnClick:()->Unit
 ){
     val items = listOf(
-        Pair(stringResource(R.string.nama_lengkap),"Contoh Nama"),
-        Pair(stringResource(R.string.jenis_kelamin),"Lainnya"),
-        Pair(stringResource(R.string.alamat),"Yogyakarta")
+        Pair(stringResource(id = R.string.nama_lengkap), "Contoh Nama"),
+        Pair(stringResource(id = R.string.jenis_kelamin), "Lainnya"),
+        Pair(stringResource(id = R.string.alamat), "Yogyakarta")
     )
-    Scaffold (modifier = Modifier,
+    Scaffold(modifier = Modifier,
         {
             TopAppBar(
                 title = {
                     Text(
-                        text = stringResource(id= R.string.tampil),
+                        text = stringResource(id = R.string.tampil),
                         color = Color.White
                     )},
                 colors = TopAppBarDefaults
-                    .mediumTopAppBarColors(colorResource(id=R.color.teal_700))
+                    .mediumTopAppBarColors(colorResource(id=R.color.teal_700)
+                    )
             )
         }) { isiRuang->
         Column(modifier = Modifier.padding(isiRuang),
@@ -63,12 +65,10 @@ fun TampilData(
                 Spacer(modifier = Modifier.height(height = 10.dp))
                 Button(
                     modifier = Modifier.fillMaxWidth(),
-                    onClick = onBackBtnClick
-                ) {
-                    Text(text = stringResource(id = R.string.back))
+                    onClick = onBackBtnClick) {
+                    Text(text = stringResource(id=R.string.back))
                 }
             }
         }
     }
 }
-
