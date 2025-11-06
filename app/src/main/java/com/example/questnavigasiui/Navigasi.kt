@@ -3,62 +3,50 @@ package com.example.questnavigasiui
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
-import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import com.example.navigasiui.view.FormIsian
+import androidx.navigation.NavHostController
 
-enum class Navigasi{
-    Formulirku,
+enum class Navigasi {
+    Formulir,
     Detail
 }
 
 @Composable
 fun DataApp(
-    navController: NavHostController = rememberNavController(),
-    modifier: Modifier
+    navController: NavHostController  = rememberNavController(),
+    modifier : Modifier
 ){
     Scaffold { isiRuang->
         NavHost(
             navController = navController,
-            startDestination = Navigasi.Formulirku.name,
+            startDestination = Navigasi.Formulir.name,
 
-            modifier = Modifier.padding( isiRuang)){
-            composable(route = Navigasi.Formulirku.name){
-                FormIsian (
-                    //pilihanJK = JenisK.map {id -> konteks.resources.getString
+            modifier = Modifier.padding(isiRuang)){
+            composable(route = Navigasi.Formulir.name){
+                FormIsian(
                     OnSubmitBtnClick = {
                         navController.navigate(Navigasi.Detail.name)
                     }
                 )
             }
-            composable(route = Navigasi.Detail.name){
+            composable(route = Navigasi.Detail.name) {
                 TampilData(
                     onBackBtnClick = {
-                        cancelAndBackToFormulirku(navController)
+                        cancelAndBackToFormulir(navController)
                     }
                 )
             }
         }
     }
 }
-private fun cancelAndBackToFormulirku(
-    navController: NavController
+
+private fun cancelAndBackToFormulir(
+    navController: NavHostController
 ){
-    navController.popBackStack(Navigasi.Formulirku.name,
+    navController.popBackStack(Navigasi.Formulir.name,
         inclusive = false)
 }
-
-@Composable
-fun FormIsian(OnSubmitBtnClick: () -> Unit) {
-    TODO("Not yet implemented")
-}
-
-@Composable
-fun TampilData(onBackBtnClick: () -> cancelAndBackToFormulirku) {
-    TODO("Not yet implemented")
-}
-
