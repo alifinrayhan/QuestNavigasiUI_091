@@ -5,33 +5,36 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.navigasiui.view.FormIsian
 
-enum class Navigasi {
+enum class Navigasi{
     Formulirku,
     Detail
 }
 
 @Composable
 fun DataApp(
-    navController: NavController = rememberNavController(),
+    navController: NavHostController = rememberNavController(),
     modifier: Modifier
-) {
-    Scaffold { isiRuang ->
+){
+    Scaffold { isiRuang->
         NavHost(
             navController = navController,
             startDestination = Navigasi.Formulirku.name,
 
-            modifier = Modifier.padding(isiRuang)
-        ){
-            composable(route = Navigasi.Formulirku.name) {
-                FormIsian(
+            modifier = Modifier.padding( isiRuang)){
+            composable(route = Navigasi.Formulirku.name){
+                FormIsian (
+                    //pilihanJK = JenisK.map {id -> konteks.resources.getString
                     OnSubmitBtnClick = {
                         navController.navigate(Navigasi.Detail.name)
                     }
                 )
-        }
+            }
             composable(route = Navigasi.Detail.name){
                 TampilData(
                     onBackBtnClick = {
@@ -41,5 +44,21 @@ fun DataApp(
             }
         }
     }
+}
+private fun cancelAndBackToFormulirku(
+    navController: NavController
+){
+    navController.popBackStack(Navigasi.Formulirku.name,
+        inclusive = false)
+}
+
+@Composable
+fun FormIsian(OnSubmitBtnClick: () -> Unit) {
+    TODO("Not yet implemented")
+}
+
+@Composable
+fun TampilData(onBackBtnClick: () -> cancelAndBackToFormulirku) {
+    TODO("Not yet implemented")
 }
 
